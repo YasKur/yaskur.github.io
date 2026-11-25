@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Чил вечер · Приглашение</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comfortaa:wght@400;600;700&family=Lobster&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Comfortaa', cursive;
+            position: relative;
+            overflow-x: hidden;
+            background: #0b0d14;
+        }
+
+        /* ============================================================
+           ВЕЧЕРНИЙ ФОН — ГЛУБОКИЕ СУМЕРКИ, ТЁПЛЫЕ БЛИКИ, ЛЕГКОСТЬ
+           ============================================================ */
+        .evening-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            background:
+                    radial-gradient(ellipse 100% 80% at 20% 10%, #1e2436 0%, transparent 60%),
+                    radial-gradient(ellipse 90% 70% at 85% 20%, #2a1f32 0%, transparent 55%),
+                    radial-gradient(ellipse 130% 100% at 50% 100%, #10131c 0%, #0b0d14 60%, #07080c 100%);
+        }
+
+        /* ——— Тёплые пульсирующие блики ——— */
+        .glow {
+            position: absolute;
+            width: 70vmax;
+            height: 70vmax;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.3;
+            mix-blend-mode: screen;
+            filter: blur(70px);
+            animation: glowPulse var(--g-dur, 22s) ease-in-out infinite alternate;
+        }
+
+        .glow-1 {
+            top: -30vmax;
+            left: -20vmax;
+            background: radial-gradient(circle, rgba(255, 180, 120, 0.3), transparent 70%);
+            --g-dur: 26s;
+            animation-delay: -5s;
+        }
+
+        .glow-2 {
+            bottom: -30vmax;
+            right: -20vmax;
+            background: radial-gradient(circle, rgba(180, 140, 255, 0.25), transparent 70%);
+            --g-dur: 30s;
+            animation-delay: -12s;
+        }
+
+        .glow-3 {
+            top: 30%;
+            left: 50%;
+            width: 50vmax;
+            height: 50vmax;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(140, 200, 255, 0.15), transparent 70%);
+            --g-dur: 34s;
+            animation-delay: -8s;
+        }
+
+        @keyframes glowPulse {
+            0%   { opacity: 0.15; transform: scale(0.9); }
+            50%  { opacity: 0.5; transform: scale(1.1); }
+            100% { opacity: 0.25; transform: scale(1.05); }
+        }
+
+        /* ——— Лёгкий шум-дымка ——— */
+        .grain {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+            animation: grainShift 8s steps(10) infinite;
+        }
+
+        @keyframes grainShift {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -5%); }
+            30% { transform: translate(3%, -8%); }
+            50% { transform: translate(-8%, 3%); }
+            70% { transform: translate(5%, 5%); }
+            90% { transform: translate(-3%, 8%); }
+        }
+
+        /* ——— Летающие искры ——— */
+        .spark {
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            animation: sparkFloat var(--s-dur, 18s) linear infinite;
+            filter: drop-shadow(0 0 6px rgba(255, 200, 150, 0.9));
+        }
+
+        @keyframes sparkFloat {
+            0% {
+                transform: translateY(15vh) translateX(0) scale(0.4) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.9; }
+            50% {
+                transform: translateY(-15vh) translateX(40px) scale(1) rotate(180deg);
+                opacity: 0.5;
+            }
+            90% { opacity: 0.15; }
+            100% {
+                transform: translateY(-65vh) translateX(-30px) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ——— Мягкие пузыри-настроение ——— */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            animation: bubbleRise var(--b-dur, 24s) ease-in infinite;
+            background: radial-gradient(circle at 30% 25%, rgba(255, 220, 180, 0.15), transparent 70%);
+            border: 1px solid rgba(255, 200, 140, 0.1);
+            box-shadow: inset 0 0 20px rgba(255, 180, 100, 0.08);
+        }
+
+        @keyframes bubbleRise {
+            0%   { transform: translateY(20vh) scale(0.5); opacity: 0; }
+            15%  { opacity: 0.5; }
+            50%  { transform: translateY(-20vh) scale(1); opacity: 0.3; }
+            85%  { opacity: 0.1; }
+            100% { transform: translateY(-70vh) scale(1.3); opacity: 0; }
+        }
+
+        /* ============================================================
+           КАРТОЧКА
+           ============================================================ */
+        .chill-card {
+            position: relative;
+            z-index: 30;
+            backdrop-filter: blur(24px) saturate(1.3);
+            -webkit-backdrop-filter: blur(24px) saturate(1.3);
+            background: rgba(16, 20, 30, 0.78);
+            border-radius: 32px;
+            padding: 26px 28px 30px;
+            max-width: 470px;
+            width: 100%;
+            box-shadow:
+                    0 30px 90px rgba(0, 0, 0, 0.7),
+                    0 0 0 1px rgba(255, 190, 120, 0.2),
+                    0 0 80px rgba(255, 160, 80, 0.12),
+                    0 0 160px rgba(160, 120, 255, 0.08),
+                    inset 0 1px 0 rgba(255, 220, 180, 0.1);
+            border: 1px solid rgba(255, 190, 120, 0.2);
+            animation: cardIn 1.1s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        }
+
+        @keyframes cardIn {
+            0%   { opacity: 0; transform: translateY(60px) scale(0.85) rotate(-2deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+        }
+
+        /* ——— Тёплый ореол ——— */
+        .chill-card::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 34px;
+            pointer-events: none;
+            z-index: -1;
+            background: linear-gradient(120deg,
+            rgba(255, 190, 120, 0.25),
+            rgba(255, 140, 180, 0.15),
+            rgba(160, 140, 255, 0.2),
+            rgba(255, 190, 120, 0.25));
+            background-size: 300% 300%;
+            filter: blur(20px);
+            opacity: 0.4;
+            animation: borderFlow 10s ease-in-out infinite;
+        }
+
+        @keyframes borderFlow {
+            0%, 100% { background-position: 0% 50%; opacity: 0.3; }
+            50%      { background-position: 100% 50%; opacity: 0.55; }
+        }
+
+        /* ===== ЦЕНТРАЛЬНЫЙ ЭМОДЗИ-АКЦЕНТ ===== */
+        .hero-emoji {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2px;
+            position: relative;
+            z-index: 35;
+        }
+
+        .hero-emoji span {
+            font-size: 3.2rem;
+            filter: drop-shadow(0 0 30px rgba(255, 180, 100, 0.7));
+            animation: emojiPulse 3.6s ease-in-out infinite;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        @keyframes emojiPulse {
+            0%, 100% { transform: scale(1) rotate(-3deg); }
+            50% { transform: scale(1.12) rotate(4deg); }
+        }
+
+        /* ===== УГОЛКИ ===== */
+        .cozy-corner {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.75;
+            filter: drop-shadow(0 0 14px rgba(255, 180, 100, 0.7));
+            user-select: none;
+            pointer-events: none;
+            animation: decorFloat 7s ease-in-out infinite;
+            z-index: 32;
+        }
+        .cozy-corner:nth-child(1) { top: 12px; left: 16px; animation-delay: 0s; }
+        .cozy-corner:nth-child(2) { top: 12px; right: 16px; animation-delay: 1.8s; }
+        .cozy-corner:nth-child(3) { bottom: 12px; left: 16px; animation-delay: 3.5s; }
+        .cozy-corner:nth-child(4) { bottom: 12px; right: 16px; animation-delay: 5.2s; }
+
+        @keyframes decorFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.5; }
+            50%      { transform: translateY(-8px) rotate(10deg) scale(1.12); opacity: 0.95; }
+        }
+
+        /* ===== КОНТЕНТ ===== */
+        .content-screen {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            text-align: center;
+        }
+
+        .chill-subtitle {
+            font-family: 'Lobster', cursive;
+            font-size: 2.2rem;
+            color: #ffc07a;
+            text-shadow: 0 0 30px rgba(255, 180, 100, 0.7), 0 0 60px rgba(255, 140, 60, 0.35);
+            margin-bottom: 0;
+            transform: rotate(-2deg);
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .chill-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 6px 0 10px;
+            color: #d8b88a;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .chill-divider::before,
+        .chill-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 190, 120, 0.5), transparent);
+            max-width: 70px;
+        }
+
+        .chill-message {
+            font-size: 0.95rem;
+            color: #efe6db;
+            line-height: 1.8;
+            max-width: 360px;
+            margin: 0 auto;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .chill-message p {
+            margin-bottom: 12px;
+        }
+
+        .chill-message p:first-of-type {
+            color: #ffdbb0;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+            text-shadow: 0 0 20px rgba(255, 180, 100, 0.35);
+        }
+
+        .chill-message p:last-of-type {
+            margin-bottom: 0;
+            color: #d8c8ff;
+            font-weight: 600;
+            font-size: 0.92rem;
+            letter-spacing: 0.4px;
+            text-shadow: 0 0 20px rgba(180, 140, 255, 0.3);
+        }
+
+        /* ——— Мини-список (без описаний) ——— */
+        .mini-list {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 14px 0 6px;
+            flex-wrap: wrap;
+        }
+
+        .mini-list span {
+            font-size: 1.6rem;
+            filter: drop-shadow(0 0 10px rgba(255, 180, 100, 0.6));
+            animation: miniPop 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        .mini-list span:nth-child(1) { animation-delay: 0s; }
+        .mini-list span:nth-child(2) { animation-delay: 0.4s; }
+        .mini-list span:nth-child(3) { animation-delay: 0.8s; }
+        .mini-list span:nth-child(4) { animation-delay: 1.2s; }
+        .mini-list span:nth-child(5) { animation-delay: 1.6s; }
+
+        @keyframes miniPop {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-5px) scale(1.1); }
+        }
+
+        /* ——— Полоса-настроение ——— */
+        .chill-barcode {
+            display: flex;
+            justify-content: center;
+            gap: 3px;
+            margin-top: 14px;
+            opacity: 0.4;
+        }
+
+        .chill-barcode span {
+            display: block;
+            height: 22px;
+            background: linear-gradient(180deg, #ffbe7a, #cc8a40);
+            border-radius: 1px;
+            animation: barPulse 2.4s ease-in-out infinite;
+        }
+
+        .chill-barcode span:nth-child(2n) { animation-delay: 0.3s; }
+        .chill-barcode span:nth-child(3n) { animation-delay: 0.6s; }
+
+        @keyframes barPulse {
+            0%, 100% { opacity: 0.4; transform: scaleY(1); }
+            50%      { opacity: 0.85; transform: scaleY(1.25); }
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 420px) {
+            .chill-card { padding: 22px 16px 24px; border-radius: 24px; }
+            .chill-subtitle { font-size: 1.8rem; }
+            .chill-message { font-size: 0.85rem; padding: 0 6px; }
+            .hero-emoji span { font-size: 2.6rem; }
+            .mini-list span { font-size: 1.3rem; }
+            .cozy-corner { font-size: 1.2rem; }
+            .glow, .spark, .bubble, .grain { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .glow, .spark, .bubble, .grain, .hero-emoji span,
+            .cozy-corner, .chill-card, .chill-barcode span,
+            .mini-list span {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== ФОН ===== -->
+<div class="evening-bg">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    <div class="grain"></div>
+</div>
+
+<!-- ===== КАРТОЧКА ===== -->
+<div class="chill-card" id="appContainer">
+    <span class="cozy-corner">🌙</span>
+    <span class="cozy-corner">🕯️</span>
+    <span class="cozy-corner">🍫</span>
+    <span class="cozy-corner">🎧</span>
+
+    <div id="mainScreen" class="content-screen">
+        <div class="hero-emoji"><span>🛋️</span></div>
+
+        <div class="chill-subtitle">чил вечер</div>
+
+        <div class="chill-divider">✦ <span id="todayDate">25.11.26</span> ✦</div>
+
+        <div class="chill-message">
+            <p>Софья Эдуардовна, приглашаю на вечерний чил.</p>
+            <p>Никаких дел — только спокойствие и хорошее настроение.</p>
+        </div>
+
+        <div class="mini-list">
+            <span>🕯️</span>
+            <span>🎧</span>
+            <span>🍫</span>
+            <span>🌙</span>
+            <span>✨</span>
+        </div>
+
+        <div class="chill-barcode">
+            <span style="width:3px;"></span>
+            <span style="width:2px;"></span>
+            <span style="width:5px;"></span>
+            <span style="width:2px;"></span>
+            <span style="width:3px;"></span>
+            <span style="width:6px;"></span>
+            <span style="width:2px;"></span>
+            <span style="width:4px;"></span>
+            <span style="width:2px;"></span>
+            <span style="width:3px;"></span>
+            <span style="width:5px;"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const bg = document.querySelector('.evening-bg');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // ===== ЛЕТАЮЩИЕ ИСКРЫ =====
+        const sparkChars = ['✦', '✧', '✶', '⋆', '·'];
+        const sparkColors = ['#ffe0b0', '#ffd0a0', '#d8c8ff', '#ffb888', '#c0d8ff'];
+
+        for (let i = 0; i < 24; i++) {
+            const spark = document.createElement('div');
+            spark.className = 'spark';
+            spark.textContent = sparkChars[Math.floor(Math.random() * sparkChars.length)];
+            const size = Math.random() * 0.8 + 0.5;
+            spark.style.fontSize = size + 'rem';
+            spark.style.left = (Math.random() * 94 + 3) + '%';
+            spark.style.bottom = (Math.random() * 30 - 5) + 'vh';
+            spark.style.color = sparkColors[Math.floor(Math.random() * sparkColors.length)];
+            const dur = Math.random() * 10 + 14;
+            spark.style.setProperty('--s-dur', dur + 's');
+            spark.style.animationDelay = (Math.random() * 22) + 's';
+            bg.appendChild(spark);
+        }
+
+        // ===== МЯГКИЕ ПУЗЫРИ =====
+        for (let i = 0; i < 12; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 60 + 30;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = (Math.random() * 90 + 5) + '%';
+            bubble.style.bottom = (Math.random() * 30 - 5) + 'vh';
+            const dur = Math.random() * 12 + 16;
+            bubble.style.setProperty('--b-dur', dur + 's');
+            bubble.style.animationDelay = (Math.random() * 24) + 's';
+            bg.appendChild(bubble);
+        }
+
+        // ===== ПАРАЛЛАКС =====
+        if (!reducedMotion) {
+            let targetX = 0, targetY = 0;
+            let curX = 0, curY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+                targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+            });
+
+            const glows = document.querySelectorAll('.glow');
+
+            function smoothLoop() {
+                curX += (targetX - curX) * 0.04;
+                curY += (targetY - curY) * 0.04;
+
+                glows.forEach((g, i) => {
+                    const f = (i + 1) * 6;
+                    g.style.marginLeft = (curX * f) + 'px';
+                    g.style.marginTop = (curY * f) + 'px';
+                });
+
+                requestAnimationFrame(smoothLoop);
+            }
+            smoothLoop();
+        }
+    })();
+</script>
+
+</body>
+</html>
